@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HACKED BY #Al-Hazimi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: black;
+      overflow: hidden;
+      font-family: 'Orbitron', monospace;
+      color: #00ffcc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .centered {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      max-width: 400px;
+    }
+
+    .title {
+      font-size: 50px;
+      text-shadow: 0 0 20px #00ffcc;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: #fff;
+      margin-top: 10px;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+
+    .itachi {
+      width: 350px;
+      border-radius: 19px;
+      border: 2px solid #00ffcc;
+      box-shadow: 0 0 20px #00ffcc;
+      transition: transform 0.3s ease-in-out;
+      margin: 20px auto 10px auto;
+      display: block;
+    }
+
+    .itachi:hover {
+      transform: scale(1.05);
+    }
+
+    .info {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #00ffcc;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 10px 20px;
+      border-radius: 5px;
+      border: 1px solid #00ffcc;
+      display: inline-block;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    .buttons button {
+      background: transparent;
+      border: 1px solid #00ffcc;
+      color: #00ffcc;
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .buttons button:hover {
+      background: #00ffcc;
+      color: black;
+    }
+
+    audio {
+      display: none;
+    }
+
+    #timer {
+      font-size: 60px;
+      text-shadow: 0 0 15px #00ffcc;
+      user-select: none;
+      margin-top: 30px;
+    }
+
+    @media screen and (max-width: 600px) {
+      .title { font-size: 32px; }
+      .subtitle { font-size: 16px; }
+      .itachi { width: 180px; }
+      #timer { font-size: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✅ خلفية متحركة بالنجوم -->
+<canvas id="bg"></canvas>
+
+<!-- ✅ موسيقى -->
+<audio autoplay loop>
+  <source src="https://cdn.discordapp.com/attachments/1391195372222939307/1395301274269909082/Toms_Diner_Long_Version_DNA_feat._Suzanne_Vega_1990_1_1.mp3?ex=6879f313&is=6878a193&hm=aa515dd489e7471fb4f0cc1dcce43c91b9709c60920904cf56fb8d86de033fcc&" type="audio/mp3">
+</audio>
+
+<div class="centered">
+  <img src="https://media.discordapp.net/attachments/1391195372222939307/1395301551148371968/IMG_0193.gif?ex=6879f355&is=6878a1d5&hm=75c21ae61e5878dafbfe0b87dcc85cd58018720a024ee3fb0c6cd2c3884dc3dd&=" alt="Itachi" class="itachi" />
+  <div class="title">HACKED BY Al-hazimi</div>
+  <div class="subtitle">السلام عليكم ورحمة الله وبركاته</div>
+  <div class="subtitle">ليه تقلدون رسبكت</div>
+  <div class="subtitle">#Al-hazimi</div>
+
+  <div class="info" id="geoInfo">Loading your IP...</div>
+
+  <div class="buttons">
+    <button>#الجمراني</button>
+
+  </div>
+
+  <div id="timer">0</div>
+</div>
+
+<!-- ✅ IP Info -->
+<script>
+  fetch('https://ipapi.co/json/')
+    .then(res => res.json())
+    .then(data => {
+      const info = `🌐 IP: ${data.ip} | 🏳️ Country: ${data.country_name} | 🏙️ City: ${data.city}`;
+      document.getElementById("geoInfo").textContent = info;
+    })
+    .catch(() => {
+      document.getElementById("geoInfo").textContent = "Failed to fetch IP info.";
+    });
+
+  // ✅ عداد صاعد
+  let elapsed = 0;
+  const timerEl = document.getElementById('timer');
+  function tick() {
+    timerEl.textContent = elapsed;
+    elapsed++;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+<!-- ✅ سكربت النجوم المتساقطة -->
+<script>
+  const canvas = document.getElementById("bg");
+  const ctx = canvas.getContext("2d");
+
+  let w, h;
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let stars = [];
+  for (let i = 0; i < 100; i++) {
+    stars.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      radius: Math.random() * 1.5,
+      dy: Math.random() * 1 + 0.5
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#00ffcc";
+    stars.forEach(s => {
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+      ctx.fill();
+      s.y += s.dy;
+      if (s.y > h) {
+        s.y = 0;
+        s.x = Math.random() * w;
+      }
+    });
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+</script>
+
+</body>
+</html>
